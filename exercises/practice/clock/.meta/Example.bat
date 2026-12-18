@@ -4,6 +4,10 @@ setlocal enabledelayedexpansion
 set "hours=%~1"
 set "minutes=%~2"
 
+REM set /a reads a leading 0 as octal, so 09 would be invalid
+if "!hours:~0,1!"=="0" if not "!hours!"=="0" set "hours=!hours:~1!"
+if "!minutes:~0,1!"=="0" if not "!minutes!"=="0" set "minutes=!minutes:~1!"
+
 set /a minutesDivisor=60
 set /a HoursDivisor=24
 
