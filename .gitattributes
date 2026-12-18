@@ -65,5 +65,7 @@
 
 # Force batch scripts to always use CRLF line endings so that if a repo is accessed
 # in Windows via a file share from Linux, the scripts will work.
-*.{cmd,[cC][mM][dD]} text eol=crlf
-*.{bat,[bB][aA][tT]} text eol=crlf
+# Git does not expand braces, and "text eol=crlf" would still store LF in the
+# repository, so mark them -text and commit them with CRLF.
+*.[cC][mM][dD] -text
+*.[bB][aA][tT] -text
